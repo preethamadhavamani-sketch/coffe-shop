@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cafe grand reserve · menu prestige</title>
+    <!-- only HTML & CSS (no external scripts) — pure grand visual -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0e0c0a;
+            font-family: 'Times New Roman', 'Cormorant Garamond', serif;
+            color: #ede7dd;
+            line-height: 1.5;
+        }
+
+        /* grand atmosphere – velvet noir */
+        .prestige-holder {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #12100e;
+            box-shadow: 0 0 70px rgba(0,0,0,0.9), 0 0 0 1px #453a2e inset;
+            padding: 2.8rem 2.5rem 4rem;
+            position: relative;
+            border-left: 2px solid #615545;
+            border-right: 2px solid #615545;
+        }
+
+        /* overlay of old money – micro linen texture */
+        .prestige-holder::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 30% 40%, rgba(160, 130, 90, 0.02) 0px, transparent 40%),
+                repeating-linear-gradient(45deg, rgba(200, 170, 130, 0.01) 0px, rgba(200, 170, 130, 0.01) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* header – imperial */
+        .crown-header {
+            text-align: center;
+            margin-bottom: 4.2rem;
+            position: relative;
+            z-index: 5;
+            border-style: solid;
+            border-color: #807053;
+            border-width: 1px 0;
+            padding: 2rem 0 1.6rem;
+            background: linear-gradient(0deg, #1b1713, transparent 80%);
+        }
+
+        .crown-header h1 {
+            font-size: 5rem;
+            font-weight: 400;
+            letter-spacing: 18px;
+            text-transform: uppercase;
+            color: #e5d6bc;
+            text-shadow: 0 4px 18px #bd9f73, 0 2px 0 #3a2e20;
+            word-break: keep-all;
+        }
+
+        .crown-header h1 span {
+            font-weight: 700;
+            color: #dbbc8b;
+            text-shadow: 0 0 12px #c9a768;
+        }
+
+        .crown-header p {
+            font-size: 1.3rem;
+            letter-spacing: 8px;
+            color: #8b7a5f;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .crown-header p i {
+            font-style: normal;
+            margin: 0 20px;
+            font-size: 1.8rem;
+            color: #ad8b62;
+        }
+
+        /* menu grid – gallery of grandeur */
+        .menu-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.8rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* grand cards – gold-detailed */
+        .grand-card {
+            background: #1f1b17;
+            border: 1px solid #5e5343;
+            box-shadow: 0 20px 35px -12px #000000, 0 0 0 1px #ad9b82 inset, 0 0 0 2px #2b241e inset;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .grand-card:hover {
+            transform: scale(1.02) translateY(-8px);
+            border-color: #dbbf95;
+            box-shadow: 0 30px 45px -10px #020202, 0 0 0 2px #ddc29c inset, 0 0 20px #a3845b4d;
+        }
+
+        /* IMAGE CONTAINER – you can replace src with your own images */
+        .img-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #2d271f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 2px solid #a1815b;
+            position: relative;
+        }
+
+        .img-frame::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(255,235,180,0.1) 0%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .img-frame::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 30%;
+            background: linear-gradient(to top, #1f1b17, transparent);
+            z-index: 2;
+        }
+
+        /* image style — use any image, here we use unsplash / placeholder links.
+           REPLACE the src with your own food images (jpg/png) */
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            filter: brightness(0.9) contrast(1.05);
+        }
+
+        .grand-card:hover .img-frame img {
+            transform: scale(1.06);
+            filter: brightness(1.02) contrast(1.08);
+        }
+
+        /* name plate – baroque */
+        .title-plate {
+            padding: 1.6rem 1.5rem 1.8rem;
+            background: #151310;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #b1976b;
+            position: relative;
+        }
+
+        .title-plate::after {
+            content: "✦";
+            position: absolute;
+            left: 50%;
+            top: -0.7rem;
+            transform: translateX(-50%);
+            background: #151310;
+            color: #be9f73;
+            font-size: 1.5rem;
+            padding: 0 1.2rem;
+            line-height: 1;
+            text-shadow: 0 0 6px #a17e4e;
+        }
+
+        .food-name {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #f0e2ce;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+            word-spacing: 0.2rem;
+            text-shadow: 2px 2px 2px #1f1a14;
+        }
+
+        .food-name i {
+            color: #c8a879;
+            font-size: 1.3rem;
+            margin-right: 12px;
+            font-style: normal;
+        }
+
+        .emblem-gold {
+            font-size: 2rem;
+            color: #8a6d48;
+            transition: 0.2s;
+        }
+
+        .grand-card:hover .emblem-gold {
+            color: #e9c896;
+            transform: rotate(180deg) scale(1.2);
+            text-shadow: 0 0 12px #f1cf9c;
+        }
+
+        /* numbering with classic touch */
+        .menu-gallery {
+            counter-reset: menu-counter;
+        }
+
+        .grand-card {
+            counter-increment: menu-counter;
+        }
+
+        .food-name::before {
+            content: "0" counter(menu-counter) ".";
+            font-family: 'Times New Roman', serif;
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: #bea074;
+            margin-right: 10px;
+            letter-spacing: 3px;
+        }
+
+        /* extra divider – heraldic */
+        .divider-gold {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 4rem 0 1.5rem;
+            color: #8b7552;
+        }
+
+        .divider-gold .line {
+            height: 2px;
+            width: 120px;
+            background: linear-gradient(90deg, transparent, #bfa577, transparent);
+        }
+
+        .divider-gold i {
+            font-size: 2rem;
+            color: #b2905e;
+            font-style: normal;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 1rem;
+            letter-spacing: 6px;
+            color: #6f604b;
+            margin-top: 3rem;
+            border-top: 2px double #504535;
+            padding-top: 2.2rem;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* responsive touches */
+        @media (max-width: 700px) {
+            .crown-header h1 { font-size: 3.2rem; letter-spacing: 8px; }
+            .prestige-holder { padding: 1.8rem 1.2rem; }
+        }
+
+        /* image placeholder alternative (if image fails, we have a consistent background) */
+        .img-frame img {
+            background: #4f3f2e;  /* fallback deep tone */
+        }
+
+        /* making the grand look even more pronounced */
+        .grand-card {
+            backdrop-filter: blur(2px);
+        }
+
+        /* small 3d edge */
+        .prestige-holder {
+            border-bottom: 3px solid #322d25;
+        }
+    </style>
+</head>
+<body>
+    <div class="prestige-holder">
+        <!-- header majestic -->
+        <div class="crown-header">
+            <h1>Nila<span> Soru</span></h1>
+            <p><i>⏦</i>  Dine like it's a moonlight village feast <i>⏦</i></p>
+        </div>
+
+        <!-- MENU GRAND · each card contains IMG + name (you can replace img src) -->
+        <div class="menu-gallery">
+
+            <!-- 1. Karupu kavini milkshake  (image placeholder #1) -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="1.jpeg" 
+                         alt="Karupu kavini milkshake" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>Karupu kavini milkshake</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 2. lotus leaf fries -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="2.jpeg" 
+                         alt="lotus leaf fries" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>lotus leaf fries</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 3. Beetroot pudding -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="3.jpeg" 
+                         alt="Beetroot pudding" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>Beetroot pudding</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 4. Carrot biscoff with ☕ -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="4.jpeg" 
+                         alt="Carrot biscoff with coffee" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>Carrot biscoff with ☕</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 5. Bangalore greendal dosa -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="5.jpeg" 
+                         alt="Bangalore greendal dosa" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>Bangalore greendal dosa</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 6. thengapaal sweet bun -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="6.jpeg" 
+                         alt="thengapaal sweet bun" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>thengapaal sweet bun</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 7. raagi fudges -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="7.jpeg" 
+                         alt="raagi fudges" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>raagi fudges</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 8. sprouts bites -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="8.jpeg" 
+                         alt="sprouts bites" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>sprouts bites</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 9. proteins bars -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="9.jpeg" 
+                         alt="proteins bars" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>proteins bars</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+
+            <!-- 10. rooted rice filled with greens -->
+            <div class="grand-card">
+                <div class="img-frame">
+                    <img src="10.jpeg" 
+                         alt="rooted rice filled with greens" 
+                         loading="lazy">
+                </div>
+                <div class="title-plate">
+                    <span class="food-name"><i></i>rooted rice filled with greens</span>
+                    <span class="emblem-gold">⚜️</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- decorative royal rule -->
+        <div class="divider-gold">
+            <span class="line"></span>
+            <i>⚜️  𝕲𝖗𝖆𝖓𝖉 𝕽𝖊𝖘𝖊𝖗𝖛𝖊  ⚜️</i>
+            <span class="line"></span>
+        </div>
+
+        <footer>
+            plantation  ·  harvest  ·  since  MMI
+        </footer>
+    </div>
+
+    <!-- nothing but html + css – you can replace images with your own by changing src attributes above -->
+</body>
+</html>
